@@ -1,7 +1,7 @@
 {
   "name": "iobroker.metermaster",
   "version": "0.9.12",
-  "description": "ioBroker adapter for the MeterMaster Android app \u2013 receives meter readings and manages ESP32 display nodes",
+  "description": "ioBroker adapter for the MeterMaster Android app – receives meter readings and manages ESP32 display nodes",
   "author": {
     "name": "MPunktBPunkt",
     "email": "martin@bchmnn.de",
@@ -40,7 +40,7 @@
   "devDependencies": {
     "@iobroker/adapter-dev": "^1.5.0",
     "@iobroker/eslint-config": "^2.3.4",
-    "@iobroker/testing": "^6.3.1",
+    "@iobroker/testing": "^6.3.4",
     "@tsconfig/node22": "^22.0.6",
     "@types/node": "^22.20.5"
   },
