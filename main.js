@@ -245,6 +245,35 @@ async function ensureNodeStates(mac) {
     await ensureState(`${base}.cmd`,       { name: 'Command (JSON)',          type: 'string', role: 'json',          read: true, write: true  });
 }
 
+// ─── Used resources (js-controller 8) ─────────────────────────────────────────
+/** Feature flag of js-controller 8+, which keeps the used resources (ports, serial ports, ...) per host */
+const USED_RESOURCES_FEATURE = 'CONTROLLER_USED_RESOURCES';
+
+/**
+ * Report a resource this instance uses to js-controller, which lists it per host and warns when it is used twice.
+ * Does nothing on a js-controller without the registry.
+ *
+ * @param {'tcpPort' | 'udpPort' | 'serialPort'} type the resource type
+ * @param {Record<string, string | number>} data the resource, e.g. { port: 8080, bind: '0.0.0.0' }
+ * @returns {Promise<boolean>} true if js-controller registered it
+ */
+async function registerUsedResource(type, data) {
+    if (
+        typeof adapter.registerUsedResource !== 'function' ||
+        typeof adapter.supportsFeature !== 'function' ||
+        !adapter.supportsFeature(USED_RESOURCES_FEATURE)
+    ) {
+        return false;
+    }
+    try {
+        await adapter.registerUsedResource(type, data);
+        return true;
+    } catch (err) {
+        adapter.log.warn(`Cannot report the used ${type} ${JSON.stringify(data)} to js-controller: ${err.message}`);
+        return false;
+    }
+}
+
 // ─── HTTP-Server ──────────────────────────────────────────────────────────────
 function startHttpServer() {
     const cfg      = getValidatedConfig();
@@ -374,6 +403,7 @@ function startHttpServer() {
     server.listen(port, '0.0.0.0', () => {
         log(LVL.INFO, CAT.SYSTEM, `Listening on port ${port}`, `Web UI: http://IP:${port}/`);
         adapter.setState('info.connection', { val: true, ack: true });
+        registerUsedResource('tcpPort', { port, bind: '0.0.0.0' }).catch(() => {});
     });
 }
 
