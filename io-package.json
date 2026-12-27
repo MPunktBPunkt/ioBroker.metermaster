@@ -136,6 +136,7 @@
       "license": "MIT"
     },
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "general",
     "connectionType": "local",
     "dataSource": "push",

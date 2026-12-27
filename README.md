@@ -268,6 +268,9 @@ iobroker restart metermaster.0
 ## Changelog
 
 
+### **WORK IN PROGRESS**
+- (@GermanBluefox) The used port is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.9.12
 - Repo checker: upgrade `@iobroker/testing` to 6.2.2 (E0036)
 - CI adapter tests on Node.js 26 (E3025)
