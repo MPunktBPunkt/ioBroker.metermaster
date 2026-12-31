@@ -348,6 +348,6 @@ See [io-package.json](io-package.json) `common.news` for full history. Older ent
 
 MIT License
 
-Copyright (c) 2026 MPunktBPunkt <martin@bchmnn.de>
+Copyright (c) 2026-2027 MPunktBPunkt <martin@bchmnn.de>
 
 See [LICENSE](LICENSE) for the full license text.
